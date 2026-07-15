@@ -1,0 +1,37 @@
+{
+  "name": "codex-session-manager",
+  "version": "0.1.0",
+  "description": "Local Codex session manager with a browser UI for active and archived sessions.",
+  "type": "module",
+  "bin": {
+    "codex-session-manager": "bin/codex-session-manager.js",
+    "codex-sessions": "bin/codex-session-manager.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.js test/exporter.test.js test/session-service.test.js test/web-server.test.js test/zip.test.js",
+    "start": "node ./bin/codex-session-manager.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "session",
+    "cli",
+    "npx",
+    "web-ui"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

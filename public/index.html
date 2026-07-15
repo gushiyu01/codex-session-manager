@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0e0f">
+  <title>Codex Session Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">LOCAL RECORDS CONSOLE / 01</p><h1>Codex Session Archive</h1></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="system-status" id="system-status" title="本地服务状态"><span class="status-light"></span><span id="system-status-text">正在连接</span></div>
+        <button class="button button-secondary" id="refresh-button" type="button">刷新索引</button>
+        <button class="button button-accent" id="trash-button" type="button">回收站 <span class="button-count" id="trash-count">0</span></button>
+      </div>
+    </header>
+
+    <section class="telemetry" aria-label="会话统计">
+      <div class="telemetry-item"><span class="telemetry-label">全部记录</span><strong id="total-count">—</strong></div>
+      <div class="telemetry-item active-stat"><span class="telemetry-label">活动会话</span><strong id="active-count">—</strong></div>
+      <div class="telemetry-item archived-stat"><span class="telemetry-label">归档会话</span><strong id="archived-count">—</strong></div>
+      <div class="telemetry-path"><span class="telemetry-label">CODEX_HOME</span><code id="codex-home">读取中…</code></div>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <aside class="catalog" aria-label="会话目录">
+        <div class="catalog-heading"><div><p class="section-kicker">SESSION INDEX</p><h2>会话目录</h2></div><span class="result-count" id="result-count">0 条</span></div>
+        <div class="filters">
+          <div class="segment-control" aria-label="状态筛选">
+            <button class="segment is-active" type="button" data-status="all">全部</button>
+            <button class="segment" type="button" data-status="active">活动</button>
+            <button class="segment" type="button" data-status="archived">归档</button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">搜索会话</span><input id="search-input" type="search" placeholder="标题、ID、目录或内容…" autocomplete="off"><kbd>/</kbd></label>
+        </div>
+        <div class="batch-toolbar" aria-label="&#25209;&#37327;&#23548;&#20986;">
+          <div class="batch-selection">
+            <label class="batch-check"><input id="select-visible" type="checkbox"><span>&#20840;&#36873;&#24403;&#21069;&#32467;&#26524;</span></label>
+            <span class="batch-selection-count" id="batch-selection-count">&#24050;&#36873; 0</span>
+            <button class="batch-clear" id="batch-clear-selection" type="button" disabled>&#28165;&#31354;</button>
+          </div>
+          <div class="batch-options">
+            <label class="sr-only" for="batch-export-format">&#25209;&#37327;&#23548;&#20986;&#26684;&#24335;</label>
+            <select id="batch-export-format"><option value="markdown">Markdown</option><option value="json">JSON</option><option value="jsonl">JSONL</option><option value="raw">&#21407;&#22987;&#25991;&#20214;</option></select>
+            <label class="batch-internal"><input id="batch-include-internal" type="checkbox"><span>&#21253;&#21547;&#20869;&#37096;&#35760;&#24405;</span></label>
+          </div>
+          <div class="batch-actions">
+            <button class="button button-secondary" id="batch-export-selected" type="button" disabled>&#23548;&#20986;&#24050;&#36873;</button>
+            <button class="button button-accent" id="batch-export-filter" type="button" disabled>&#23548;&#20986;&#24403;&#21069;&#32467;&#26524;</button>
+          </div>
+        </div>
+        <div class="session-list" id="session-list" aria-live="polite"><div class="loading-block"><span></span><span></span><span></span></div></div>
+        <footer class="catalog-footer"><span>按更新时间排序</span><span>ACTIVE + ARCHIVED</span></footer>
+      </aside>
+
+      <section class="reader" id="reader" aria-label="会话内容">
+        <div class="reader-empty" id="reader-empty">
+          <div class="empty-orbit" aria-hidden="true"><span></span></div><p class="section-kicker">AWAITING RECORD</p>
+          <h2>选择一条会话记录</h2><p>从左侧目录打开活动或已归档的 Codex Session。会话数据只在本机读取，不会上传。</p>
+        </div>
+        <article class="session-detail" id="session-detail" hidden>
+          <header class="detail-header">
+            <button class="mobile-back" id="mobile-back" type="button">← 返回目录</button>
+            <div class="detail-title-row">
+              <div class="detail-title-copy">
+                <div class="detail-flags"><span class="status-chip" id="detail-status">ACTIVE</span><span class="record-chip" id="detail-records">0 RECORDS</span></div>
+                <h2 id="detail-title">—</h2><code id="detail-id">—</code>
+              </div>
+              <div class="detail-actions">
+                <label class="toggle-control"><input id="include-internal" type="checkbox"><span class="toggle-track"><span></span></span><span>内部记录</span></label>
+                <div class="export-control"><label class="sr-only" for="export-format">导出格式</label><select id="export-format"><option value="markdown">Markdown</option><option value="json">JSON</option><option value="jsonl">JSONL</option><option value="raw">原始文件</option></select><button class="button button-secondary" id="export-button" type="button">导出</button></div>
+                <button class="button button-archive" id="archive-button" type="button" aria-label="归档当前会话">归档</button>
+                <button class="button button-danger" id="delete-button" type="button">删除</button>
+              </div>
+            </div>
+            <dl class="metadata-grid">
+              <div><dt>最后更新</dt><dd id="detail-updated">—</dd></div><div><dt>工作目录</dt><dd><code id="detail-cwd">—</code></dd></div>
+              <div><dt>模型</dt><dd id="detail-model">—</dd></div><div><dt>文件</dt><dd id="detail-file">—</dd></div>
+            </dl>
+          </header>
+          <div class="conversation-toolbar"><div><p class="section-kicker">TRANSCRIPT</p><h3>会话正文</h3></div><div class="conversation-tools"><span id="message-count">0 条消息</span><button class="focus-button" id="focus-button" type="button" aria-pressed="false" aria-label="放大会话正文"><span class="focus-icon" aria-hidden="true">⛶</span><span id="focus-button-text">放大正文</span></button></div></div>
+          <div class="conversation" id="conversation"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal trash-modal" id="trash-dialog">
+    <div class="modal-frame">
+      <header class="modal-header"><div><p class="section-kicker">RECOVERY BAY</p><h2>会话回收站</h2><p>安全删除的会话可以恢复到原始位置。</p></div><button class="icon-button" id="trash-close" type="button" aria-label="关闭回收站">×</button></header>
+      <div class="trash-list" id="trash-list"></div>
+      <footer class="modal-footer"><span>永久清空后无法恢复</span><button class="button button-danger-quiet" id="empty-trash-button" type="button">永久清空</button></footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal delete-modal" id="delete-dialog">
+    <form class="modal-frame compact" method="dialog" id="delete-form">
+      <header class="modal-header"><div><p class="section-kicker danger-kicker">DESTRUCTIVE ACTION</p><h2>删除这条会话？</h2></div><button class="icon-button" value="cancel" aria-label="取消删除">×</button></header>
+      <p class="delete-session-name" id="delete-session-name">—</p><p class="modal-copy">默认会移动到本工具的本地回收站，并同步更新 Codex 的会话索引。</p>
+      <label class="danger-option"><input id="permanent-delete" type="checkbox"><span><strong>永久删除</strong><small>不保留恢复副本，操作无法撤销。</small></span></label>
+      <footer class="modal-footer end"><button class="button button-secondary" value="cancel">取消</button><button class="button button-danger" id="confirm-delete-button" value="default">确认删除</button></footer>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

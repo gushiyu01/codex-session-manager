@@ -51,12 +51,13 @@ test('web server serves the app and protects session APIs', async (t) => {
   const page = await fetch(app.url);
   assert.equal(page.status, 200);
   const pageBody = await page.text();
-  assert.match(pageBody, /Codex Session Archive/i);
+  assert.match(pageBody, /Codex Session Manager/i);
   assert.match(pageBody, /id="focus-button"/);
   assert.match(pageBody, /id="archive-button"/);
   assert.match(pageBody, /id="batch-export-selected"/);
   assert.match(pageBody, /id="batch-export-filter"/);
   assert.match(pageBody, /放大正文/);
+  assert.match(pageBody, /id="delete-button"[\s\S]*id="focus-button"[\s\S]*<\/div>\s*<\/div>\s*<dl class="metadata-grid"/);
   assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   const cookie = cookieFrom(page);
   assert.ok(cookie?.startsWith('codex_session_manager='));
@@ -68,6 +69,9 @@ test('web server serves the app and protects session APIs', async (t) => {
   const stylesBody = await styles.text();
   assert.match(stylesBody, /\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
   assert.match(stylesBody, /\.workspace\.is-reading-focus/);
+  assert.match(stylesBody, /\.session-list\{[^}]*overflow-y:scroll[^}]*scrollbar-gutter:stable/);
+  assert.match(stylesBody, /\.session-detail\{[^}]*overflow-y:scroll[^}]*scrollbar-gutter:stable/);
+  assert.match(stylesBody, /\.detail-title-copy h2\{white-space:nowrap;overflow:hidden;text-overflow:ellipsis\}/);
 
   const headers = { Cookie: cookie };
   const health = await json(await fetch(`${app.url}/api/health`, { headers }));

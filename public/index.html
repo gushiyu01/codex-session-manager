@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0e0f">
-  <title>Codex Session Archive</title>
+  <title>Codex Session Manager</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
@@ -15,7 +15,7 @@
     <header class="topbar">
       <div class="brand-block">
         <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div><p class="eyebrow">LOCAL RECORDS CONSOLE / 01</p><h1>Codex Session Archive</h1></div>
+        <div><p class="eyebrow">LOCAL RECORDS CONSOLE / 01</p><h1>Codex Session Manager</h1></div>
       </div>
       <div class="topbar-actions">
         <div class="system-status" id="system-status" title="本地服务状态"><span class="status-light"></span><span id="system-status-text">正在连接</span></div>
@@ -80,6 +80,7 @@
                 <div class="export-control"><label class="sr-only" for="export-format">导出格式</label><select id="export-format"><option value="markdown">Markdown</option><option value="json">JSON</option><option value="jsonl">JSONL</option><option value="raw">原始文件</option></select><button class="button button-secondary" id="export-button" type="button">导出</button></div>
                 <button class="button button-archive" id="archive-button" type="button" aria-label="归档当前会话">归档</button>
                 <button class="button button-danger" id="delete-button" type="button">删除</button>
+                <button class="focus-button" id="focus-button" type="button" aria-pressed="false" aria-label="放大会话正文"><span class="focus-icon" aria-hidden="true">⛶</span><span id="focus-button-text">放大正文</span></button>
               </div>
             </div>
             <dl class="metadata-grid">
@@ -87,7 +88,7 @@
               <div><dt>模型</dt><dd id="detail-model">—</dd></div><div><dt>文件</dt><dd id="detail-file">—</dd></div>
             </dl>
           </header>
-          <div class="conversation-toolbar"><div><p class="section-kicker">TRANSCRIPT</p><h3>会话正文</h3></div><div class="conversation-tools"><span id="message-count">0 条消息</span><button class="focus-button" id="focus-button" type="button" aria-pressed="false" aria-label="放大会话正文"><span class="focus-icon" aria-hidden="true">⛶</span><span id="focus-button-text">放大正文</span></button></div></div>
+          <div class="conversation-toolbar"><div><p class="section-kicker">TRANSCRIPT</p><h3>会话正文</h3></div><div class="conversation-tools"><span id="message-count">0 条消息</span></div></div>
           <div class="conversation" id="conversation"></div>
         </article>
       </section>

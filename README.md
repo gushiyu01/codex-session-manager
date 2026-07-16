@@ -7,7 +7,7 @@
 发布到 npm 后，直接运行：
 
 ```powershell
-npx codex-session-manager web
+npx @gushiyu/codex-session-manager web
 ```
 
 服务默认监听 `http://127.0.0.1:3210`，并自动打开系统默认浏览器。在终端按 `Ctrl+C` 停止服务。
@@ -296,10 +296,10 @@ npm run pack:check
 npm publish --access public
 ```
 
-如果 npm 包名已被占用，可以改成 scope 包名，例如 `@your-name/codex-session-manager`，然后运行：
+本包发布为公开 scope 包 `@gushiyu/codex-session-manager`，可直接运行：
 
 ```powershell
-npx @your-name/codex-session-manager web
+npx @gushiyu/codex-session-manager web
 ```
 
 ## 兼容性

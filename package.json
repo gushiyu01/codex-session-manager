@@ -1,5 +1,5 @@
 {
-  "name": "codex-session-manager",
+  "name": "@gushiyu/codex-session-manager",
   "version": "0.1.0",
   "description": "Local Codex session manager with a browser UI for active and archived sessions.",
   "type": "module",
@@ -31,6 +31,9 @@
     "web-ui"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.15.0"
   }

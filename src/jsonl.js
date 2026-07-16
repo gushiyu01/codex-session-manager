@@ -35,6 +35,15 @@ function contentText(content) {
   return content.map((item) => typeof item === 'string' ? item : item?.text || item?.input_text || item?.output_text || '').filter(Boolean).join('\n');
 }
 
+function withoutFirstEnvironmentContext(messages) {
+  const index = messages.findIndex((message) => (
+    message.role === 'user'
+    && /^\s*<environment_context(?:\s[^>]*)?>[\s\S]*?<\/environment_context>\s*$/i.test(message.text)
+  ));
+  if (index < 0) return messages;
+  return [...messages.slice(0, index), ...messages.slice(index + 1)];
+}
+
 export function summarizeRecords(records, filePath) {
   const metaRecord = records.find((record) => record?.type === 'session_meta');
   const payload = metaRecord?.payload || {};
@@ -73,7 +82,7 @@ export async function readSessionContent(filePath, { includeRecords = false } = 
       if (textValue) eventMessages.push({ role: payload.type === 'user_message' ? 'user' : 'assistant', text: textValue, timestamp: record.timestamp });
     }
   }
-  const messages = responseMessages.length ? responseMessages : eventMessages;
+  const messages = withoutFirstEnvironmentContext(responseMessages.length ? responseMessages : eventMessages);
   return {
     ...summarizeRecords(records, filePath),
     messages,

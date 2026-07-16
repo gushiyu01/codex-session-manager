@@ -20,6 +20,7 @@ function records(id, cwd, timestamp, userText, assistantText) {
   return [
     { timestamp, type: 'session_meta', payload: { id, session_id: id, timestamp, cwd, source: 'cli', thread_source: 'cli', model_provider: 'openai', cli_version: '0.144.1' } },
     { timestamp, type: 'response_item', payload: { type: 'message', role: 'developer', content: [{ type: 'input_text', text: 'internal instruction' }] } },
+    { timestamp, type: 'response_item', payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text: '<environment_context>\n  <cwd>/workspace/fixture</cwd>\n</environment_context>' }] } },
     { timestamp, type: 'response_item', payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text: userText }] } },
     { timestamp, type: 'response_item', payload: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: assistantText }] } },
   ];

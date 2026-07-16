@@ -22,6 +22,7 @@ test('discovers active and archived sessions and reads conversation content', as
   assert.equal(archived.fileExists, true);
   const content = await loadSession(archived);
   assert.deepEqual(content.messages.map((message) => message.role), ['developer', 'user', 'assistant']);
+  assert.equal(content.messages.some((message) => message.text.includes('<environment_context>')), false);
   assert.equal(content.messages.at(-1).text, 'Archived successfully');
 });
 
